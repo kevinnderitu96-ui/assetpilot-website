@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en-KE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hospital Asset Management System for Kenya | Asset Pilot</title>
+<meta name="description" content="Track and service hospital equipment in Kenya. Free service planner on the WHO points system, equipment list by department and an Excel register to download.">
+<link rel="canonical" href="https://assetpilot.ke/hospital-asset-management.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=2">
+<link rel="stylesheet" href="css/guides.css?v=2">
+<link rel="stylesheet" href="css/hospital.css?v=1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Asset Pilot">
+<meta property="og:title" content="Hospital Asset Management System for Kenya | Asset Pilot">
+<meta property="og:description" content="Track and service hospital equipment in Kenya. Free service planner on the WHO points system, equipment list by department and an Excel register to download.">
+<meta property="og:url" content="https://assetpilot.ke/hospital-asset-management.html">
+<meta property="og:image" content="https://assetpilot.ke/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="top">
+<div class="wrap">
+<a class="logo" href="./" aria-label="Asset Pilot home">
+<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 18 37 4 25 37 18 23Z" fill="currentColor"/><circle cx="29.5" cy="11.5" r="2.7" fill="#0b4a55"/></svg>
+Asset Pilot</a>
+<nav aria-label="Main">
+<a href="./#look">Look inside</a>
+<a href="./#prices">Prices</a>
+<a href="asset-register.html">Asset register</a>
+<a href="depreciation-rates-kenya.html">Depreciation</a>
+<a href="asset-disposal.html">Disposal</a>
+</nav>
+<a class="login" href="https://app.novamark.ke/admin/login">Log in</a>
+</div>
+</header>
+
+<main id="main">
+<section class="gh"><div class="wrap">
+<div class="gt"><h1>A hospital asset management system that knows what is due</h1>
+<div><p class="lead">Asset Pilot records where each machine is, who has it and when it needs service. Try the planner below on one of your own items.</p>
+<p class="acts"><a class="btn" href="https://wa.me/254719747910?text=Hello%2C%20I%20would%20like%20a%20demo%20of%20Asset%20Pilot%20for%20a%20hospital.%20Number%20of%20assets%3A%20">Book a demo on WhatsApp</a></p></div></div>
+<div class="calc plan">
+<form id="plan">
+<label for="ex">Start with an example</label><select id="ex"><option value="9,5,4,0" selected>Defibrillator</option><option value="10,5,5,0">Anaesthesia machine</option><option value="6,3,5,2">ECG machine, 3 channel</option><option value="9,4,3,-1">Blood warmer</option><option value="3,3,1,-2">Desktop computer</option><option value="">Another item</option></select>
+<label for="fu">What is it used for?</label><select id="fu"><option value="10">Life support</option><option value="9" selected>Surgery or intensive care</option><option value="8">Physical therapy and treatment</option><option value="7">Monitoring in surgery or intensive care</option><option value="6">Other monitoring or diagnosis</option><option value="5">Laboratory analysis</option><option value="4">Laboratory accessory</option><option value="3">Computer</option><option value="2">Other patient item</option></select>
+<label for="ri">If it fails, what could happen?</label><select id="ri"><option value="5" selected>A patient could die</option><option value="4">A patient or user could be injured</option><option value="3">Wrong treatment or diagnosis</option><option value="2">Damage to equipment only</option><option value="1">No significant risk</option></select>
+<label for="ma">How much maintenance does it need?</label><select id="ma"><option value="5">Extensive: calibration and new parts</option><option value="4" selected>Above average</option><option value="3">Average: performance and safety tests</option><option value="2">Below average</option><option value="1">Minimal: look it over</option></select>
+<label for="hi">How often has it failed?</label><select id="hi"><option value="2">More than once in 6 months</option><option value="1">Once every 6 to 9 months</option><option value="0" selected>Once every 9 to 18 months</option><option value="-1">Once every 18 to 30 months</option><option value="-2">Less than once in 30 months</option></select>
+<label for="ls">Date of the last service</label><input id="ls" type="date">
+</form>
+<div class="out" aria-live="polite">
+<p class="sum" id="ps">Service it every 6 months.</p>
+<p class="nx" id="pn"></p>
+<div class="yrs" id="py" role="img" aria-label="Services in the next 12 months"></div>
+<table class="jr"><caption>How the score adds up</caption><tbody><tr><th scope="row">Use</th><td id="q1">9</td></tr><tr><th scope="row">Risk</th><td id="q2">5</td></tr><tr><th scope="row">Maintenance</th><td id="q3">4</td></tr><tr><th scope="row">Failure history</th><td id="q4">0</td></tr><tr class="tot"><th scope="row">Score</th><td id="q5">18</td></tr></tbody></table>
+<p class="hint">The points and intervals come from the <a href="https://www.who.int/publications/i/item/9789241501538">World Health Organization</a>. Use them to plan. The manufacturer’s manual and your biomedical engineer decide.</p>
+</div>
+</div>
+</div></section>
+
+<section class="gs"><div class="wrap">
+<h2>Hospital equipment list, room by room</h2>
+<p class="intro">Choose a department to see what belongs in your register, and what usually goes wrong there.</p>
+<div class="plan2"><div class="fl" role="group" aria-label="Departments"><button type="button" data-r="triage" aria-pressed="false">Reception and triage</button><button type="button" data-r="wards" aria-pressed="true">Wards</button><button type="button" data-r="mat" aria-pressed="false">Maternity and newborn</button><button type="button" data-r="theatre" aria-pressed="false">Theatre</button><button type="button" data-r="icu" aria-pressed="false">Intensive care</button><button type="button" data-r="imaging" aria-pressed="false">Imaging</button><button type="button" data-r="lab" aria-pressed="false">Laboratory</button><button type="button" data-r="store" aria-pressed="false">Pharmacy and stores</button><button type="button" data-r="plant" aria-pressed="false">Plant and transport</button></div><div class="rm" aria-live="polite"><div data-p="triage" hidden><h3>Reception and triage</h3><ul><li>Blood pressure machines</li><li>Thermometers</li><li>Pulse oximeters</li><li>Weighing scales</li><li>Glucometers</li><li>Wheelchairs</li></ul><p>Small items leave in pockets and bags. Give each one a number and a room, and count this area more often than the others.</p></div><div data-p="wards"><h3>Wards</h3><ul><li>Beds and mattresses</li><li>Patient monitors</li><li>Infusion pumps</li><li>Suction machines</li><li>Oxygen concentrators</li><li>Nebulisers</li><li>Drip stands</li></ul><p>Pumps and monitors get borrowed by the next ward. Record the loan and the return date, not just the home ward.</p></div><div data-p="mat" hidden><h3>Maternity and newborn</h3><ul><li>Delivery beds</li><li>Fetal monitors</li><li>Infant incubators</li><li>Radiant warmers</li><li>Phototherapy units</li><li>Newborn resuscitation units</li></ul><p>Several of these are donated. Record the donor, and check early that spare parts can be bought in Kenya.</p></div><div data-p="theatre" hidden><h3>Theatre</h3><ul><li>Anaesthesia machines</li><li>Operating tables</li><li>Theatre lights</li><li>Diathermy machines</li><li>Defibrillators</li><li>Autoclaves</li><li>Suction machines</li></ul><p>Service these outside the operating list. Plan the date with the theatre in-charge, and name the backup unit.</p></div><div data-p="icu" hidden><h3>Intensive care</h3><ul><li>Ventilators</li><li>Patient monitors</li><li>Syringe pumps</li><li>Defibrillators</li><li>Intensive care beds</li></ul><p>Every item here needs a service date, a named company and a backup. A missed service is a risk to a patient.</p></div><div data-p="imaging" hidden><h3>Imaging</h3><ul><li>X-ray machines</li><li>Ultrasound machines</li><li>CT scanners</li><li>Image readers</li><li>Lead aprons</li></ul><p>X-ray and CT need authorisation from the Kenya Nuclear Regulatory Authority. Keep its end date in the record of the machine.</p></div><div data-p="lab" hidden><h3>Laboratory</h3><ul><li>Microscopes</li><li>Centrifuges</li><li>Haematology analysers</li><li>Chemistry analysers</li><li>Laboratory fridges</li><li>Safety cabinets</li></ul><p>Some analysers belong to the company that sells you reagents. Record the owner, so nobody adds them to your books or disposes of them.</p></div><div data-p="store" hidden><h3>Pharmacy and stores</h3><ul><li>Vaccine fridges</li><li>Medicine fridges</li><li>Cold boxes</li><li>Thermometers for fridges</li><li>Shelving</li></ul><p>A fridge can run and still be too warm. Record when its thermometer was last calibrated, not only when the fridge was serviced.</p></div><div data-p="plant" hidden><h3>Plant and transport</h3><ul><li>Generators</li><li>Oxygen plants and cylinders</li><li>Water pumps</li><li>Ambulances</li><li>Laundry machines</li><li>Incinerators</li></ul><p>Clinical teams do not see these until they stop. Service generators and ambulances by hours run and distance, as well as by date.</p></div></div></div>
+</div></section>
+
+<section class="gs soft"><div class="wrap cols2">
+<div><h2>What inspectors ask to see</h2><p>The <a href="https://kmpdc.go.ke/resources/The-Public-Health-Checklist%20Forms-Rules-2016.pdf">health inspection checklist</a> published by the medical council, KMPDC, asks for records, not promises. A register gives you most of them in one place.</p></div>
+<div><ul class="rul big">
+<li>A preventive maintenance plan, with the date of the next service.</li>
+<li>Service contracts for your equipment.</li>
+<li>A calibration schedule where the equipment is used, and proof that calibration was done.</li>
+<li>In the laboratory, a list of all equipment in use.</li>
+<li>For X-ray, up-to-date testing and calibration, and a valid radiation licence on display.</li></ul>
+<p>The <a href="https://new.kenyalaw.org/akn/ke/act/2019/29">Nuclear Regulatory Act</a> requires authorisation before you use X-ray equipment. Working without it can bring a fine of up to KSh 5 million, up to five years in prison, or both.</p></div>
+</div></section>
+
+<section class="gs"><div class="wrap cols2 fact">
+<div><p class="huge">24%</p></div>
+<div><h2>About one facility in four had every basic item</h2><p>That is what a 2018 survey of 2,927 health facilities in Kenya found, counting simple things such as a stethoscope, a scale and a light. The <a href="https://health.go.ke/sites/default/files/2023-06/Medical%20Equipment%20in%20Kenya.pdf">Ministry of Health’s brief</a> blames faulty equipment, poor maintenance and tight budgets, and asks counties to give every facility a formal equipment management system.</p></div>
+</div></section>
+
+<section class="gs soft"><div class="wrap">
+<h2>Three problems it solves on a normal day</h2>
+<dl class="pts">
+<div><dt>The pump nobody can find</dt><dd>The ward checks it out to the next ward with a return date. The register shows who has it, so nurses do not search or buy another.</dd></div>
+<div><dt>The service everyone forgot</dt><dd>Each machine carries its own service history and open jobs. You see what is due before a patient needs it.</dd></div>
+<div><dt>The licence that ended in March</dt><dd>Licences, insurance and warranties have end dates in the system, next to the machine they belong to.</dd></div>
+</dl>
+<p class="note">Check-out and transfers are in every package. Maintenance and compliance dates start from Business, at KSh 75,000 a year plus VAT for 10 users and 1,500 assets. <a href="./#prices">See all prices</a>.</p>
+</div></section>
+
+<section class="gs"><div class="wrap cols2">
+<div><h2>Start free, in Excel</h2></div>
+<div class="prose"><p>This hospital equipment register works out the WHO score, the next service date and what is overdue, for up to 300 items. It also has columns for calibration, licences, warranties and the owner of leased equipment.</p>
+<p class="acts"><a class="btn" href="files/hospital-equipment-register-template.xlsx" download>Download the Excel register</a> <a class="btn line" href="asset-register.html">How to build a register</a></p>
+<p class="hint">Free, with no sign-up. Do not enter patient information.</p></div>
+</div></section>
+
+<section class="gs soft"><div class="wrap">
+<h2>How to tag a hospital without stopping work</h2>
+<ol class="six"><li><h3>Begin with theatre and intensive care</h3><p>They hold the items with the highest risk. If you run out of time, the most important part is done.</p></li><li><h3>Go when the room is quiet</h3><p>Agree a time with each in-charge. Theatre is best between lists, and clinics after closing.</p></li><li><h3>Take a nurse and a technician</h3><p>The nurse knows what the item is called. The technician finds the serial number.</p></li><li><h3>Tag, photograph and record together</h3><p>Follow infection control rules, clean the spot, and fix the tag away from anything that touches a patient.</p></li><li><h3>Set the first service dates</h3><p>Use the manual or the points above. Send items with no known service date to your engineer first.</p></li><li><h3>Count one department a month</h3><p>A small count every month is easier than closing the hospital for a big one each year.</p></li></ol>
+<p class="note">Novamark, the company behind Asset Pilot, also makes the <a href="https://novamark.ke/asset-tags">asset tags</a> and can help with <a href="https://novamark.ke/asset-verification-and-tagging-services">counting and tagging</a>.</p>
+</div></section>
+
+<section class="faq gf"><div class="wrap"><h2>Questions people ask</h2><div><details><summary>What is hospital asset management?</summary><p>It is the way a hospital records, services, moves and replaces what it owns. That covers medical equipment, furniture, computers, vehicles and buildings. Medicines and gloves are stock, and most hospitals manage them separately.</p></details><details><summary>How often should medical equipment be serviced?</summary><p>Follow the manufacturer’s manual first. Where it says nothing, the WHO points system is a good guide: every 4 months for the highest scores, every 6 months for high scores, and once a year for the rest of the scheduled items.</p></details><details><summary>Is this the same as a hospital management system?</summary><p>No. A hospital management system handles patients, appointments and billing. Asset Pilot handles equipment and other assets. You can use both. Do not put patient information in Asset Pilot.</p></details><details><summary>Can we include equipment we lease or were donated?</summary><p>Yes. List everything in the building and record who owns it. Leased items still need service dates, and donated items still need a value and a plan for spare parts.</p></details><details><summary>Where should the tag go on medical equipment?</summary><p>On a flat, dry part of the body that staff can reach. Do not cover the maker’s plate, a vent, a screen or a part that touches the patient. Tell your tag supplier which disinfectant you use, so the print survives cleaning.</p></details><details><summary>What is the KRA rate for hospital equipment?</summary><p>The Income Tax Act allows 50% in the first year of use, then 25% a year of what is left, in equal amounts. See <a href="depreciation-rates-kenya.html">depreciation rates in Kenya</a>, and confirm your claim with an accountant.</p></details></div></div></section>
+<section class="gs src"><div class="wrap"><h2>Sources</h2><ul>
+<li><a href="https://www.who.int/publications/i/item/9789241501538">Medical equipment maintenance programme overview, 2011</a>, Appendix A.1 (World Health Organization)</li>
+<li><a href="https://kmpdc.go.ke/resources/The-Public-Health-Checklist%20Forms-Rules-2016.pdf">Checklist for inspections of public and private providers, 2016</a> (KMPDC). It names the Radiation Protection Board, which the Kenya Nuclear Regulatory Authority has replaced.</li>
+<li><a href="https://new.kenyalaw.org/akn/ke/act/2019/29">Nuclear Regulatory Act, Cap. 243</a>, section 22 (Kenya Law)</li>
+<li><a href="https://health.go.ke/sites/default/files/2023-06/Medical%20Equipment%20in%20Kenya.pdf">Availability and Management of Medical Equipment in Kenya</a> (Ministry of Health)</li></ul>
+<p>We checked these on 24 December 2026. This page helps you plan. It is not medical, engineering or legal advice.</p></div></section>
+<section class="end"><div class="wrap"><h2>Show us one department</h2><p>Send us ten items from theatre or a ward. We will show you how Asset Pilot would track and service them.</p><p class="acts"><a class="btn" href="https://wa.me/254719747910?text=Hello%2C%20I%20would%20like%20a%20demo%20of%20Asset%20Pilot%20for%20a%20hospital.%20Number%20of%20assets%3A%20">Book a demo on WhatsApp</a> <a class="btn line" href="./#prices">See prices</a></p></div></section>
+</main>
+
+<footer>
+<div class="wrap">
+<p><strong>Asset Pilot</strong> is made and supported by <a href="https://novamark.ke/">Novamark Group Limited</a>, Westlands, Nairobi.</p>
+<p><a href="hospital-asset-management.html">Hospital asset management</a> <a href="asset-register.html">Asset register guide</a> <a href="depreciation-rates-kenya.html">Depreciation rates in Kenya</a> <a href="asset-disposal.html">Asset disposal guide</a></p>
+<p><a href="tel:+254719747910">+254 719 747 910</a> <a href="mailto:info@novamark.ke">info@novamark.ke</a> <a href="https://app.novamark.ke/admin/login">Client login</a></p>
+</div>
+</footer>
+
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Hospital Asset Management System for Kenya | Asset Pilot", "description": "Track and service hospital equipment in Kenya. Free service planner on the WHO points system, equipment list by department and an Excel register to download.", "url": "https://assetpilot.ke/hospital-asset-management.html", "inLanguage": "en-KE", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "image": "https://assetpilot.ke/img/share.png", "publisher": {"@type": "Organization", "@id": "https://novamark.ke/#organization", "name": "Novamark Group Limited", "url": "https://novamark.ke/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Asset Pilot", "item": "https://assetpilot.ke/"}, {"@type": "ListItem", "position": 2, "name": "Hospital asset management", "item": "https://assetpilot.ke/hospital-asset-management.html"}]}]}
+</script>
+<script src="js/hospital.js?v=1" defer></script>
+</body>
+</html>
