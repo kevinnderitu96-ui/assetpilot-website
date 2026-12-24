@@ -92,9 +92,9 @@
       let title;
       let steps;
       if (what === "land") {
-        title = pub ? "Get treasury approval first" : "Sell through an advocate";
+        title = pub ? "Get the approvals first" : "Sell through an advocate";
         steps = pub
-          ? ["Prepare the reasons for the sale and get a valuation.", "Get approval from the National Treasury or your county treasury.", "Take it through the disposal committee and sell by an allowed method.", "Send a disposal report to the same treasury afterwards."]
+          ? ["Prepare the reasons for the sale and get a valuation.", "Get approval from the National Treasury or your county treasury, and from the National Lands Commission.", "Take it through the disposal committee and sell by an allowed method.", "Send a disposal report to the same treasury afterwards."]
           : ["Get a valuation from a registered valuer.", "Get approval from the owners or the board, in writing.", "Let an advocate handle the sale agreement and the transfer of title.", "Record the sale and the gain or loss in your books."];
       } else if (state === "dead") {
         title = what === "elec" ? "Use a licensed e-waste handler" : "Scrap it and keep the proof";
@@ -165,5 +165,132 @@
     });
     $("gain").addEventListener("submit", (e) => e.preventDefault());
     work();
+  }
+
+  /* Policy: fill in the Word template in the browser. Nothing is sent anywhere. */
+  if ($("pol")) {
+    const law = {
+      co: "Where the law, a donor agreement or a contract sets a stricter rule, that rule comes first.",
+      ngo: "Where the law or a contract sets a stricter rule, that rule comes first. Items paid for by a donor follow the donor’s rules until the donor releases them.",
+      pub: "As a public body, we follow the Public Finance Management Act, the Public Procurement and Asset Disposal Act, their regulations and the National Treasury guidelines. Where they set a stricter rule than this policy, they come first."
+    };
+    const sell = "We choose the method that gives a fair price: written offers, sealed bids, auction, trade-in, donation or scrapping. Staff may buy an item only if they had no part in valuing or approving it.";
+    const disp = {
+      co: sell,
+      ngo: `${sell} We ask the donor first when the item was bought with donor funds.`,
+      pub: "Disposals go through the disposal committee and use only the methods in the Public Procurement and Asset Disposal Act. Land and buildings also need the approvals set by law."
+    };
+    const usual = { co: "Managing Director", ngo: "Executive Director", pub: "Accounting Officer" };
+    const text = (id) => $(id).value.replace(/\s+/g, " ").trim();
+    const read = () => {
+      const type = $("p-type").value;
+      const n = Number($("p-val").value.replace(/[^\d]/g, ""));
+      return {
+        ORG: text("p-org") || "[Organisation name]",
+        VAL: n ? `KSh ${n.toLocaleString("en-KE")}` : "KSh [amount]",
+        APPR: text("p-appr").replace(/^the /i, "") || "[position]",
+        KEEP: text("p-keep").replace(/^the /i, "") || "[position]",
+        COUNT: $("p-count").value,
+        LAW: law[type],
+        DISP: disp[type]
+      };
+    };
+    const show = () => {
+      const v = read();
+      document.querySelectorAll(".pdoc [data-v]").forEach((e) => {
+        const key = e.dataset.v.toUpperCase();
+        e.textContent = key === "ORG" && !text("p-org") ? "Your organisation" : v[key];
+      });
+    };
+    $("p-type").addEventListener("change", () => {
+      if (Object.values(usual).includes(text("p-appr"))) $("p-appr").value = usual[$("p-type").value];
+      if (["10,000", "50,000"].includes($("p-val").value)) $("p-val").value = $("p-type").value === "pub" ? "50,000" : "10,000";
+    });
+    $("p-val").addEventListener("blur", () => {
+      const n = Number($("p-val").value.replace(/[^\d]/g, ""));
+      $("p-val").value = n ? n.toLocaleString("en-KE") : "";
+    });
+    ["input", "change"].forEach((e) => $("pol").addEventListener(e, show));
+
+    /* A .docx is a zip file. This writes one without compression. */
+    const table = Array.from({ length: 256 }, (_, i) => {
+      let c = i;
+      for (let b = 0; b < 8; b++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+      return c >>> 0;
+    });
+    const crc = (bytes) => {
+      let c = 0xffffffff;
+      for (const b of bytes) c = table[(c ^ b) & 255] ^ (c >>> 8);
+      return (c ^ 0xffffffff) >>> 0;
+    };
+    const zip = (files) => {
+      const enc = new TextEncoder();
+      const body = [];
+      const index = [];
+      let at = 0;
+      let size = 0;
+      files.forEach(([name, content]) => {
+        const n = enc.encode(name);
+        const data = enc.encode(content);
+        const sum = crc(data);
+        const head = (len, sig) => {
+          const h = new DataView(new ArrayBuffer(len));
+          const o = sig === 0x02014b50 ? 2 : 0;
+          h.setUint32(0, sig, true);
+          if (o) h.setUint16(4, 20, true);
+          h.setUint16(4 + o, 20, true);
+          h.setUint16(6 + o, 0x0800, true);
+          h.setUint16(12 + o, 0x21, true);
+          h.setUint32(14 + o, sum, true);
+          h.setUint32(18 + o, data.length, true);
+          h.setUint32(22 + o, data.length, true);
+          h.setUint16(26 + o, n.length, true);
+          return h;
+        };
+        const local = head(30, 0x04034b50);
+        const entry = head(46, 0x02014b50);
+        entry.setUint32(42, at, true);
+        body.push(new Uint8Array(local.buffer), n, data);
+        index.push(new Uint8Array(entry.buffer), n);
+        at += 30 + n.length + data.length;
+        size += 46 + n.length;
+      });
+      const tail = new DataView(new ArrayBuffer(22));
+      tail.setUint32(0, 0x06054b50, true);
+      tail.setUint16(8, files.length, true);
+      tail.setUint16(10, files.length, true);
+      tail.setUint32(12, size, true);
+      tail.setUint32(16, at, true);
+      return new Blob([...body, ...index, new Uint8Array(tail.buffer)], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+    };
+    const safe = (s) => s.replace(/[\u0000-\u001f]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+    $("pol").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!text("p-org")) {
+        $("p-msg").textContent = "Enter the name of your organisation first.";
+        $("p-org").focus();
+        return;
+      }
+      $("p-msg").textContent = "Preparing your policy…";
+      try {
+        const res = await fetch("files/policy-parts.json");
+        if (!res.ok) throw new Error("missing");
+        const parts = await res.json();
+        const v = read();
+        const files = Object.entries(parts).map(([name, s]) => [name, s.replace(/\{\{(\w+)\}\}/g, (all, k) => (k in v ? safe(v[k]) : all))]);
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(zip(files));
+        a.download = "Asset management policy.docx";
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        $("p-msg").textContent = "Your policy has downloaded. Read it with your accountant or lawyer before you sign it.";
+      } catch {
+        $("p-msg").textContent = "The policy could not be prepared. Use the blank Word template below instead.";
+      }
+    });
+    show();
   }
 }
