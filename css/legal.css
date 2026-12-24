@@ -1,0 +1,13 @@
+/* Terms, privacy and refunds */
+.brief{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:0;padding:28px}
+.brief div+div{border-left:1px solid var(--line);padding-left:26px}.brief div{padding-right:26px}
+.brief dt{font-weight:750;font-size:21px;line-height:1.2;margin-bottom:8px}.brief dd{margin:0}
+.legal{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0 72px;padding-top:64px;padding-bottom:72px;align-items:start}
+.legal>nav{position:sticky;top:92px;font-size:16px}.legal>nav p{font-weight:700;margin-bottom:8px}
+.legal>nav ol{margin:0;padding-left:30px}.legal>nav li{margin:0}.legal>nav a{display:block;padding:5px 0;color:var(--ink);text-decoration:none}.legal>nav a:hover{text-decoration:underline}
+.doc{font-size:18px;max-width:760px}.doc section+section{margin-top:46px}.doc h2{font-size:28px;margin-bottom:16px}
+.doc p{max-width:none}.doc p b{margin-right:6px}.doc li{margin:7px 0}.doc ul{margin:0 0 18px;padding-left:24px}
+.doc .rates{margin:4px 0 22px}.rf tbody th{width:52%}.rates.rf tbody td{vertical-align:top}.rf tbody th{vertical-align:top}
+.three tbody th{width:24%}.lawsrc{font-size:16px;border-top:1px solid var(--line);padding-top:26px}.lawsrc h2{font-size:21px}
+@media (max-width:820px){.legal{grid-template-columns:minmax(0,1fr);gap:34px;padding-top:40px}.legal>nav{position:static}.brief{grid-template-columns:minmax(0,1fr);gap:18px;padding:20px 18px}.brief div,.brief div+div{border-left:0;padding:0}.doc{font-size:17px}}
+@media (max-width:620px){.rates.rf tr{grid-template-columns:minmax(0,1fr);gap:0}.rates.rf tbody th{width:100%}.rates.rf tbody td{background:none;font-weight:400;padding:4px 0;font-size:17px}.rf:not(.three) tbody td:nth-child(2){font-weight:700}}
