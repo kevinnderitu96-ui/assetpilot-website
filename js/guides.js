@@ -82,4 +82,88 @@
     $("calc").addEventListener("submit", (e) => e.preventDefault());
     draw();
   }
+
+  /* Disposal: which method fits */
+  if ($("way")) {
+    const pick = () => {
+      const pub = $("who").value === "pub";
+      const what = $("what").value;
+      const state = $("state").value;
+      let title;
+      let steps;
+      if (what === "land") {
+        title = pub ? "Get treasury approval first" : "Sell through an advocate";
+        steps = pub
+          ? ["Prepare the reasons for the sale and get a valuation.", "Get approval from the National Treasury or your county treasury.", "Take it through the disposal committee and sell by an allowed method.", "Send a disposal report to the same treasury afterwards."]
+          : ["Get a valuation from a registered valuer.", "Get approval from the owners or the board, in writing.", "Let an advocate handle the sale agreement and the transfer of title.", "Record the sale and the gain or loss in your books."];
+      } else if (state === "dead") {
+        title = what === "elec" ? "Use a licensed e-waste handler" : "Scrap it and keep the proof";
+        steps = [pub ? "The disposal committee writes why it has no value and recommends waste disposal." : "Write why it has no value, and get the write-off approved.", what === "elec" ? "Give it only to a company licensed to handle electronic waste." : "Use a scrap dealer or waste company you can name in the file.", "Get a certificate or receipt that lists the asset number.", "Close the record, and write off any value left in your books."];
+      } else if (state === "swap") {
+        title = "Consider a trade-in";
+        steps = pub
+          ? ["Check that the new item is in your procurement plan.", "Compare the cost and benefit of a trade-in with an ordinary sale.", "Set and disclose the reserve price. Negotiation cannot change it.", "Record the old item as disposed and the new one as a separate asset."]
+          : ["Ask the supplier for the price with and without the trade-in.", "Compare the difference with what you could sell the old item for.", "Show the trade-in value on the invoice.", "Record the old item as disposed and the new one as a separate asset."];
+      } else if (pub) {
+        title = state === "works" ? "Transfer it, or sell it in public" : "Public tender or public auction";
+        steps = [state === "works" ? "Ask whether another public body can use it. A transfer needs papers signed by both sides." : "Get a technical report on what is wrong and what it could fetch.", "The disposal committee sets the reserve price and recommends a method.", "The accounting officer decides within 14 days.", "Advertise the sale. An auction needs at least 14 days of notice."];
+      } else {
+        title = state === "works" ? "Sell it or pass it on" : "Sell it as it is";
+        steps = [state === "works" ? "Get at least three written offers, or ask staff and the public to bid." : "Describe the faults honestly, and sell it “as is, where is”.", "Set the lowest price before you see any offer.", state === "works" ? "If you donate it, get a signed letter from the receiver." : "Compare the offers with what a scrap dealer would pay."];
+      }
+      if (what === "veh") steps.push("Transfer the logbook to the new owner, and cancel the insurance.");
+      if (what === "elec") steps.unshift("Wipe all data. Deleting files is not enough.");
+      $("wh").textContent = title;
+      $("wl").replaceChildren(...steps.map((s) => {
+        const li = document.createElement("li");
+        li.textContent = s;
+        return li;
+      }));
+    };
+    ["who", "what", "state"].forEach((id) => $(id).addEventListener("change", pick));
+    $("way").addEventListener("submit", (e) => e.preventDefault());
+    pick();
+  }
+
+  /* Disposal: gain or loss, with the journal entry */
+  if ($("gain")) {
+    const num = (id) => Number($(id).value.replace(/[^\d.]/g, "")) || 0;
+    const ksh = (n) => Math.round(n).toLocaleString("en-KE");
+    const work = () => {
+      const cost = num("gc");
+      const dep = num("gd");
+      const got = num("gr");
+      if (dep > cost) {
+        $("gs").textContent = "Depreciation cannot be more than the cost. Check the figures.";
+        $("jr").replaceChildren();
+        return;
+      }
+      const diff = got - (cost - dep);
+      const end = diff > 0 ? `so you made a gain of KSh\u00a0${ksh(diff)}.` : diff < 0 ? `so you made a loss of KSh\u00a0${ksh(-diff)}.` : "so there is no gain or loss.";
+      $("gs").textContent = `Value in books is KSh\u00a0${ksh(cost - dep)}, ${end}`;
+      const rows = [["Bank or cash", got, 0], ["Accumulated depreciation", dep, 0]];
+      if (diff < 0) rows.push(["Loss on disposal", -diff, 0]);
+      rows.push(["Asset at cost", 0, cost]);
+      if (diff > 0) rows.push(["Gain on disposal", 0, diff]);
+      $("jr").replaceChildren(...rows.filter((r) => r[1] || r[2]).map((r) => {
+        const tr = document.createElement("tr");
+        const th = document.createElement("th");
+        th.scope = "row";
+        th.textContent = r[0];
+        tr.append(th);
+        [r[1], r[2]].forEach((v) => {
+          const td = document.createElement("td");
+          td.textContent = v ? ksh(v) : "";
+          tr.append(td);
+        });
+        return tr;
+      }));
+    };
+    ["gc", "gd", "gr"].forEach((id) => {
+      $(id).addEventListener("input", work);
+      $(id).addEventListener("blur", () => { $(id).value = ksh(num(id)); });
+    });
+    $("gain").addEventListener("submit", (e) => e.preventDefault());
+    work();
+  }
 }
