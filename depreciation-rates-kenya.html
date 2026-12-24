@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en-KE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Depreciation Rates in Kenya: KRA Table and Calculator</title>
+<meta name="description" content="Depreciation rates in Kenya for vehicles, computers, furniture, machinery and buildings. See KRA and Treasury rates side by side, with a free calculator.">
+<meta name="claude:search" content="Guide to depreciation rates in Kenya with a calculator that compares the KRA investment allowance with book depreciation, a table of rates by asset type, and worked straight line and reducing balance examples.">
+<link rel="canonical" href="https://assetpilot.ke/depreciation-rates-kenya.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/guides.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Asset Pilot">
+<meta property="og:title" content="Depreciation Rates in Kenya: KRA Table and Calculator">
+<meta property="og:description" content="Depreciation rates in Kenya for vehicles, computers, furniture, machinery and buildings. See KRA and Treasury rates side by side, with a free calculator.">
+<meta property="og:url" content="https://assetpilot.ke/depreciation-rates-kenya.html">
+<meta property="og:image" content="https://assetpilot.ke/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="top">
+<div class="wrap">
+<a class="logo" href="./" aria-label="Asset Pilot home">
+<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 18 37 4 25 37 18 23Z" fill="currentColor"/><circle cx="29.5" cy="11.5" r="2.7" fill="#0b4a55"/></svg>
+Asset Pilot</a>
+<nav aria-label="Main">
+<a href="./#look">Look inside</a>
+<a href="./#prices">Prices</a>
+<a href="asset-register.html">Asset register</a>
+<a href="depreciation-rates-kenya.html" aria-current="page">Depreciation rates</a>
+</nav>
+<a class="login" href="https://app.novamark.ke/login">Log in</a>
+</div>
+</header>
+
+<main id="main">
+
+<section class="gh">
+<div class="wrap">
+<div class="gt"><h1>Depreciation rates in Kenya</h1>
+<div><p class="lead">There are two sets of rates. KRA’s set decides what you deduct from taxable profit. The other is for your own books. Enter one asset to see both.</p></div></div>
+<div class="calc">
+<form id="calc">
+<label for="kind">What is it?</label><select id="kind"><option value="ict">Computers and ICT</option><option value="car">Car, not a commercial vehicle</option><option value="pick">Pickup used for business</option><option value="util">Heavy duty utility vehicle</option><option value="lorry">Lorry above 4,500cc</option><option value="soft">Software</option><option value="furn">Furniture and fittings</option><option value="mach">Generator or other machinery</option><option value="fact">Machinery used for manufacture</option><option value="bldg">Commercial building</option></select>
+<label for="cost">What did it cost? (KSh)</label><input id="cost" type="text" inputmode="numeric" value="96,000" autocomplete="off">
+<div class="two"><div><label for="life">Useful life (years)</label><input id="life" type="text" inputmode="decimal" value="3.33" autocomplete="off"></div>
+<div><label for="left">Value at the end (KSh)</label><input id="left" type="text" inputmode="numeric" value="0" autocomplete="off"></div></div>
+<p class="hint" id="hint">The Treasury guideline for this class is about 3.33 years.</p>
+</form>
+<div class="out">
+<p class="sum" id="sum" aria-live="polite">You deduct KSh 24,000 a year for tax. Your books show KSh 28,829 a year.</p>
+<p class="key" aria-hidden="true"><span class="k1">Left for KRA</span><span class="k2">Left in your books</span></p>
+<table class="yr"><thead><tr><th scope="col">End of</th><th scope="col">Left for KRA</th><th scope="col">Left in your books</th></tr></thead><tbody id="yr"></tbody></table>
+<p class="hint" id="note"></p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="gs">
+<div class="wrap">
+<h2>KRA and Treasury rates, side by side</h2>
+<p class="intro">The KRA column is the investment allowance in the <a href="https://www.kra.go.ke/images/publications/Income-Tax-Act-2026.pdf">Income Tax Act, Second Schedule</a>, as amended to 1 July 2026. The Treasury columns are from Appendix 4 of its <a href="https://www.treasury.go.ke/sites/default/files/NALM/General-Guidelines-on-asset-and-liability-management-2020-Final.pdf">guidelines for public bodies</a>.</p>
+<table class="rates"><thead><tr><th scope="col">Asset</th><th scope="col">KRA, a year</th><th scope="col">Treasury, a year</th><th scope="col">Treasury useful life</th></tr></thead><tbody><tr><th scope="row">Computers, printers and other peripherals</th><td data-l="KRA">25%</td><td data-l="Treasury">30%</td><td data-l="Useful life">3⅓ years</td></tr><tr><th scope="row">Software</th><td data-l="KRA">25%</td><td data-l="Treasury">12.5% to 20%</td><td data-l="Useful life">5 to 8 years</td></tr><tr><th scope="row">Cars and pickups</th><td data-l="KRA">25%</td><td data-l="Treasury">16.67%</td><td data-l="Useful life">6 years</td></tr><tr><th scope="row">Heavy duty utility vehicles</th><td data-l="KRA">25%</td><td data-l="Treasury">12.5%</td><td data-l="Useful life">8 years</td></tr><tr><th scope="row">Lorries above 4,500cc</th><td data-l="KRA">25%</td><td data-l="Treasury">10%</td><td data-l="Useful life">10 years</td></tr><tr><th scope="row">Heavy earth moving equipment</th><td data-l="KRA">25%</td><td data-l="Treasury">By purpose</td><td data-l="Useful life">By purpose</td></tr><tr><th scope="row">Furniture and fittings</th><td data-l="KRA">10%</td><td data-l="Treasury">12.5%</td><td data-l="Useful life">8 years</td></tr><tr><th scope="row">Telecommunications equipment</th><td data-l="KRA">10%</td><td data-l="Treasury">Depends on its class</td><td data-l="Useful life">Depends on its class</td></tr><tr><th scope="row">Generators and other machinery</th><td data-l="KRA">10%</td><td data-l="Treasury">By purpose</td><td data-l="Useful life">By purpose</td></tr><tr><th scope="row">Machinery used for manufacture</th><td data-l="KRA">50%, then 25% of the rest</td><td data-l="Treasury">By purpose</td><td data-l="Useful life">By purpose</td></tr><tr><th scope="row">Hospital equipment</th><td data-l="KRA">50%, then 25% of the rest</td><td data-l="Treasury">By purpose</td><td data-l="Useful life">By purpose</td></tr><tr><th scope="row">Commercial and industrial buildings</th><td data-l="KRA">10%</td><td data-l="Treasury">2%</td><td data-l="Useful life">50 years</td></tr><tr><th scope="row">Schools and student hostels</th><td data-l="KRA">10%</td><td data-l="Treasury">2%</td><td data-l="Useful life">50 years</td></tr><tr><th scope="row">Hotels, hospitals and factory buildings</th><td data-l="KRA">50%, then 25% of the rest</td><td data-l="Treasury">2%</td><td data-l="Useful life">50 years</td></tr><tr><th scope="row">Farm works</th><td data-l="KRA">50%, then 25%</td><td data-l="Treasury">Depends on its class</td><td data-l="Useful life">Depends on its class</td></tr><tr><th scope="row">Land</th><td data-l="KRA">None</td><td data-l="Treasury">None</td><td data-l="Useful life">Not depreciated</td></tr></tbody></table>
+<p class="small">Building figures under Treasury are for permanent buildings. Semi-permanent buildings are 20 years and temporary ones 10 years. We checked this table on 24 December 2026.</p>
+</div>
+</section>
+
+<section class="gs soft">
+<div class="wrap cols2">
+<div><h2>Why your books and your tax return differ</h2></div>
+<div class="prose">
+<p>Depreciation in your books spreads the cost over the years you expect to use the item. You choose the useful life, and your auditor will ask why.</p>
+<p>KRA does not accept that figure. You add the depreciation back to your profit, then deduct the investment allowance at the rate in the Act. People still call it capital allowance or <strong>wear and tear allowance</strong>. It is the same idea under the older name.</p>
+<p>So a KSh 96,000 laptop can be worth KSh 48,000 to KRA after two years while your books say about KSh 38,000. Both are right. Keep a record of each.</p>
+</div>
+</div>
+</section>
+
+<section class="gs">
+<div class="wrap">
+<h2>Six points that change your tax figure</h2>
+<dl class="pts">
+<div><dt>Cars stop at KSh 3 million</dt><dd>If a car that is not a commercial vehicle costs more than KSh 3 million, you claim on KSh 3 million only.</dd></div>
+<div><dt>Equal amounts, every year</dt><dd>The Act now says “equal instalments”. A 25% asset is fully claimed in four years. Older pages that say “reducing balance” for tax are out of date.</dd></div>
+<div><dt>The old classes are gone</dt><dd>Class I at 37.5%, Class II at 30%, Class III at 25% and Class IV at 12.5% belong to the old schedule.</dd></div>
+<div><dt>Selling changes your profit</dt><dd>Sell for more than the amount left for KRA and the extra is income. Sell for less and the gap is a loss you can count.</dd></div>
+<div><dt>Land is left out</dt><dd>You claim on the cost of the building, not on the plot under it.</dd></div>
+<div><dt>Large investments have their own rule</dt><dd>Some hotels, factories and manufacturing machinery outside Nairobi and Mombasa can qualify for 100%. Ask your tax adviser about paragraph 1A.</dd></div>
+</dl>
+</div>
+</section>
+
+<section class="gs soft">
+<div class="wrap">
+<h2>How to calculate depreciation</h2>
+<p class="intro">Both examples use a KSh 96,000 laptop.</p>
+<div class="ways">
+<div><h3>Straight line method</h3><p class="form">(Cost − value at the end) ÷ useful life</p><p>With no value at the end and a life of 4 years, it is 96,000 ÷ 4 = <strong>KSh 24,000 every year</strong>.</p>
+<ol class="step"><li><i style="height:100%"></i><b>96,000</b>New</li><li><i style="height:75%"></i><b>72,000</b>Year 1</li><li><i style="height:50%"></i><b>48,000</b>Year 2</li><li><i style="height:25%"></i><b>24,000</b>Year 3</li><li><i style="height:0"></i><b>0</b>Year 4</li></ol>
+<p>This is the method in the Treasury guidelines, and the one most asset registers use.</p></div>
+<div><h3>Reducing balance method</h3><p class="form">Value at the start of the year × rate</p><p>At 25%, you take a quarter of what is left each time, so the amount <strong>gets smaller every year</strong>.</p>
+<ol class="step"><li><i style="height:100%"></i><b>96,000</b>New</li><li><i style="height:75%"></i><b>72,000</b>Year 1</li><li><i style="height:56.25%"></i><b>54,000</b>Year 2</li><li><i style="height:42.2%"></i><b>40,500</b>Year 3</li><li><i style="height:31.6%"></i><b>30,375</b>Year 4</li></ol>
+<p>It suits items that lose most of their value early. The figure never quite reaches zero.</p></div>
+</div>
+</div>
+</section>
+
+<section class="gs">
+<div class="wrap cols2">
+<div><h2>Do it for every asset, not just one</h2></div>
+<div class="prose"><p>The free Excel template works out straight line depreciation for up to 500 items. Asset Pilot keeps the same figures with each asset’s location, repairs and history, from the Business package up.</p>
+<p class="acts"><a class="btn" href="files/asset-register-template.xlsx" download>Download the Excel template</a> <a class="btn line" href="asset-register.html">See the asset register guide</a></p></div>
+</div>
+</section>
+<section class="faq gf"><div class="wrap"><h2>Questions people ask</h2><div><details><summary>What is the depreciation rate for motor vehicles in Kenya?</summary><p>For tax, 25% of the cost each year for four years. If it is not a commercial vehicle, the cost you can claim on stops at KSh 3 million. In the Treasury guidelines, cars and pickups last 6 years, which is 16.67% a year.</p></details><details><summary>What is the depreciation rate for computers in Kenya?</summary><p>For tax, 25% a year in equal amounts. That covers computers, peripherals and software. The Treasury guideline for public bodies is 30% a year for ICT equipment.</p></details><details><summary>What is the rate for furniture and fittings?</summary><p>For tax, 10% a year, so it takes ten years to claim the full cost. The Treasury guideline is 12.5% a year, or 8 years.</p></details><details><summary>Did the Finance Act 2026 change the rates?</summary><p>It changed little for most businesses. It added a 100% first-year allowance for petroleum or gas storage above KSh 10 billion. The common rates for vehicles, computers and furniture stayed the same.</p></details><details><summary>Must a private company follow the Treasury rates?</summary><p>No. They are for public bodies. A private company sets useful lives that match how it really uses its assets. The Treasury figures are a sensible place to start.</p></details><details><summary>What happens when an item is fully depreciated but still in use?</summary><p>Keep it in the register. It still needs a location, a responsible person and an audit, even when its value is zero.</p></details></div></div></section>
+<section class="gs src"><div class="wrap"><h2>Sources</h2><ul><li><a href="https://www.kra.go.ke/images/publications/Income-Tax-Act-2026.pdf">Income Tax Act, Cap. 470, Second Schedule</a> (KRA copy, with the Finance Act 2026)</li><li><a href="https://www.treasury.go.ke/sites/default/files/NALM/General-Guidelines-on-asset-and-liability-management-2020-Final.pdf">Guidelines on Asset and Liability Management in the Public Sector, 2020</a>, paragraph 118 and Appendix 4 (National Treasury)</li></ul><p>This page is general information, not tax advice. In the calculator, assets with a 50% first-year rate take the other half over the next four years. Confirm your own claim with an accountant.</p></div></section>
+<section class="end"><div class="wrap"><h2>Let the system do the monthly sums</h2><p>Send us ten of your assets. We will show you their depreciation in Asset Pilot.</p><p class="acts"><a class="btn" href="https://wa.me/254719747910?text=Hello%2C%20I%20would%20like%20a%20demo%20of%20Asset%20Pilot.%20Number%20of%20assets%3A%20">Book a demo on WhatsApp</a> <a class="btn line" href="./#prices">See prices</a></p></div></section>
+</main>
+
+<footer>
+<div class="wrap">
+<p><strong>Asset Pilot</strong> is made and supported by <a href="https://novamark.ke/">Novamark Group Limited</a>, Westlands, Nairobi.</p>
+<p><a href="asset-register.html">Asset register guide</a> <a href="depreciation-rates-kenya.html">Depreciation rates in Kenya</a></p>
+<p><a href="tel:+254719747910">+254 719 747 910</a> <a href="mailto:info@novamark.ke">info@novamark.ke</a> <a href="https://app.novamark.ke/login">Client login</a></p>
+</div>
+</footer>
+
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Depreciation Rates in Kenya: KRA Table and Calculator", "description": "Depreciation rates in Kenya for vehicles, computers, furniture, machinery and buildings. See KRA and Treasury rates side by side, with a free calculator.", "url": "https://assetpilot.ke/depreciation-rates-kenya.html", "mainEntityOfPage": "https://assetpilot.ke/depreciation-rates-kenya.html", "image": "https://assetpilot.ke/img/share.png", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "inLanguage": "en-KE", "author": {"@id": "https://novamark.ke/#organization"}, "publisher": {"@type": "Organization", "@id": "https://novamark.ke/#organization", "name": "Novamark Group Limited", "url": "https://novamark.ke/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Asset Pilot", "item": "https://assetpilot.ke/"}, {"@type": "ListItem", "position": 2, "name": "Depreciation rates in Kenya", "item": "https://assetpilot.ke/depreciation-rates-kenya.html"}]}]}
+</script>
+<script src="js/guides.js" defer></script>
+</body>
+</html>

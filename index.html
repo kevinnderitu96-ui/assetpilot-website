@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en-KE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asset Management System for Kenya | Asset Pilot</title>
+<meta name="description" content="Asset Pilot is an asset management system for Kenyan organisations. Track equipment, transfers, repairs and depreciation. From KSh 3,000 a month plus VAT.">
+<meta name="claude:search" content="Home page of Asset Pilot, an asset management system sold in Kenya. It shows an animated map of equipment moving between branches, a sample asset record, a laptop with screens to click through, drawings of each stage of an asset’s life, package prices, a free asset register template and answers to common questions.">
+<link rel="canonical" href="https://assetpilot.ke/">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Asset Pilot">
+<meta property="og:title" content="Asset Management System for Kenya | Asset Pilot">
+<meta property="og:description" content="Know where every item is, who has it and what it is worth. From KSh 3,000 a month plus VAT.">
+<meta property="og:url" content="https://assetpilot.ke/">
+<meta property="og:image" content="https://assetpilot.ke/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="top">
+<div class="wrap">
+<a class="logo" href="./" aria-label="Asset Pilot home">
+<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 18 37 4 25 37 18 23Z" fill="currentColor"/><circle cx="29.5" cy="11.5" r="2.7" fill="#0b4a55"/></svg>
+Asset Pilot</a>
+<nav aria-label="Main">
+<a href="#look">Look inside</a>
+<a href="#prices">Prices</a>
+<a href="asset-register.html">Asset register</a>
+<a href="depreciation-rates-kenya.html">Depreciation rates</a>
+</nav>
+<a class="login" href="https://app.novamark.ke/login">Log in</a>
+</div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+<div class="wrap">
+<div class="say">
+<h1>An asset management system for everything you own</h1>
+<p class="lead">Asset Pilot records where each item is, who has it, what it is worth and what needs repair. Made in Nairobi for organisations with equipment in more than one place.</p>
+<p class="acts"><a class="btn" href="https://wa.me/254719747910?text=Hello%2C%20I%20would%20like%20a%20demo%20of%20Asset%20Pilot.%20Number%20of%20assets%3A%20">Book a demo on WhatsApp</a> <a class="btn line" href="#prices">See prices</a></p>
+<p class="small">From KSh 3,000 a month plus VAT. It works in your web browser.</p>
+</div>
+
+<div class="map">
+<svg id="map" viewBox="0 0 760 560" role="img" aria-label="Sample map: a laptop moves from Nairobi to Mombasa, a generator from Nakuru to Eldoret and a projector from Kisumu to Nairobi">
+<g class="grid"><path d="M0 93H760M0 186H760M0 280H760M0 373H760M0 466H760M95 0V560M190 0V560M285 0V560M380 0V560M475 0V560M570 0V560M665 0V560"/></g>
+<g class="routes">
+<path id="r0" d="M352 270C450 262 610 370 668 482"/>
+<path id="r1" d="M262 176C250 120 200 84 158 98"/>
+<path id="r2" d="M98 160C150 262 262 300 352 270"/>
+</g>
+<g class="done">
+<path id="d0" d="M352 270C450 262 610 370 668 482"/>
+<path id="d1" d="M262 176C250 120 200 84 158 98"/>
+<path id="d2" d="M98 160C150 262 262 300 352 270"/>
+</g>
+<g class="town">
+<circle cx="158" cy="98" r="9"/><text x="158" y="72" text-anchor="middle">Eldoret</text>
+<circle cx="98" cy="160" r="9"/><text x="0" y="214">Kisumu</text>
+<circle cx="262" cy="176" r="9"/><text x="282" y="182">Nakuru</text>
+<circle cx="352" cy="270" r="13"/><text class="big" x="340" y="318" text-anchor="middle">Nairobi</text>
+<circle cx="668" cy="482" r="9"/><text x="668" y="522" text-anchor="middle">Mombasa</text>
+</g>
+<g id="tag" class="tag" transform="translate(668 440)">
+<path d="M-74-23H62a9 9 0 0 1 9 9V14a9 9 0 0 1-9 9H-74L-90 0Z"/>
+<circle cx="-70" cy="0" r="5"/><text id="tagt" x="-52" y="8">ICT-0125</text>
+</g>
+</svg>
+</div>
+</div>
+
+<div class="wrap">
+<div class="board">
+<div class="bh"><h2>Transfers today</h2><p>Sample data</p><button type="button" id="again" hidden>Play again</button></div>
+<ul id="moves">
+<li><b>ICT-0125</b><span>Laptop, 14 inch</span><span>Nairobi to Mombasa</span><strong>Accepted</strong></li>
+<li><b>GEN-0007</b><span>Generator, 20 kVA</span><span>Nakuru to Eldoret</span><strong>Accepted</strong></li>
+<li><b>AV-0042</b><span>Projector</span><span>Kisumu to Nairobi</span><strong>Accepted</strong></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="answers" class="answers">
+<div class="wrap">
+<h2>Ask it about any item</h2>
+<p class="intro">Every asset has one record. Choose a question to see where the answer comes from.</p>
+<div class="ask">
+<div class="qs" role="group" aria-label="Questions about a sample laptop">
+<button type="button" data-q="place" aria-pressed="true">Where is it?</button>
+<button type="button" data-q="person" aria-pressed="false">Who has it?</button>
+<button type="button" data-q="value" aria-pressed="false">What is it worth today?</button>
+<button type="button" data-q="care" aria-pressed="false">Does it need attention?</button>
+<button type="button" data-q="past" aria-pressed="false">What has happened to it?</button>
+</div>
+<div class="rec" id="rec" data-on="place">
+<p class="rt"><b>ICT-0125</b> Laptop, 14 inch <small>Sample record</small></p>
+<dl>
+<div data-k="place"><dt>Location</dt><dd>Mombasa branch, Room 4</dd></div>
+<div data-k="person"><dt>Assigned to</dt><dd>Accounts assistant</dd></div>
+<div data-k="value"><dt>Value today</dt><dd>KSh 57,600</dd></div>
+<div data-k="value"><dt>Bought for</dt><dd>KSh 96,000, 24 months ago</dd></div>
+<div data-k="care"><dt>Warranty</dt><dd>Ends in 12 days</dd></div>
+<div data-k="care"><dt>Condition</dt><dd>Good</dd></div>
+<div data-k="past"><dt>Last transfer</dt><dd>Nairobi to Mombasa, accepted</dd></div>
+<div data-k="past"><dt>Last audit</dt><dd>Found, tag scanned</dd></div>
+</dl>
+<p class="ans" id="ans" aria-live="polite">The location changes when the receiving branch accepts a transfer, so the register shows where the item really went.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="look" id="look">
+<div class="wrap">
+<div class="lh"><h2>Look around the system</h2><p>Choose a screen on the laptop. Try accepting the transfer.</p></div>
+<div class="laptop">
+<div class="lid">
+<div class="bar"><b>Asset Pilot</b><span>Your organisation</span></div>
+<div class="app">
+<div class="side" role="group" aria-label="Screens">
+<button type="button" data-s="dash" aria-pressed="true">Dashboard</button>
+<button type="button" data-s="list" aria-pressed="false">Assets</button>
+<button type="button" data-s="move" aria-pressed="false">Transfers</button>
+<button type="button" data-s="dep" aria-pressed="false">Depreciation</button>
+<button type="button" data-s="use" aria-pressed="false">Consumables</button>
+</div>
+<div class="panes">
+<div data-pane="dash"><h3>Dashboard</h3><img src="img/dashboard.webp" width="1330" height="646" loading="lazy" alt="Asset Pilot dashboard with counts for overdue check-ins, expired insurance, expired warranties and maintenance"></div>
+<div data-pane="list" hidden><h3>Assets</h3>
+<ul class="tiles">
+<li><svg viewBox="0 0 60 44"><path d="M12 6h36v24H12z" fill="#0b4a55"/><path d="M6 32h48l-4 6H10z" fill="#8fa9ad"/></svg><b>ICT-0125</b><span>Laptop, Mombasa</span><i class="ok">Available</i></li>
+<li><svg viewBox="0 0 60 44"><path d="M4 26l6-3 7-11h22l8 11 9 2v9H4z" fill="#0b4a55"/><path d="M19 15h9v7H14zM31 15h6l5 7H31z" fill="#cde7ea"/><circle cx="16" cy="35" r="5"/><circle cx="45" cy="35" r="5"/></svg><b>VEH-0001</b><span>Pickup, Nakuru</span><i class="out">Checked out</i></li>
+<li><svg viewBox="0 0 60 44"><path d="M8 12h44v22H8z" fill="#0b4a55"/><path d="M13 17h16v12H13z" fill="#cde7ea"/><circle cx="41" cy="23" r="6" fill="#ffb13d"/><path d="M12 34h6v5h-6zM42 34h6v5h-6z"/></svg><b>GEN-0007</b><span>Generator, Eldoret</span><i class="fix">In repair</i></li>
+<li><svg viewBox="0 0 60 44"><path d="M10 14h40v18H10z" fill="#0b4a55"/><circle cx="24" cy="23" r="7" fill="#cde7ea"/><circle cx="24" cy="23" r="3"/><path d="M38 19h8v3h-8z" fill="#ffb13d"/></svg><b>AV-0042</b><span>Projector, Nairobi</span><i class="ok">Available</i></li>
+<li><svg viewBox="0 0 60 44"><path d="M6 14h48v5H6z" fill="#0b4a55"/><path d="M10 19h4v20h-4zM46 19h4v20h-4zM30 19h16v12H30z" fill="#8fa9ad"/></svg><b>FUR-0310</b><span>Office desk, Nairobi</span><i class="ok">Available</i></li>
+<li><svg viewBox="0 0 60 44"><path d="M14 18h32v14H14z" fill="#0b4a55"/><path d="M19 7h22v11H19zM19 27h22v11H19z" fill="#cde7ea"/><circle cx="40" cy="22" r="2" fill="#ffb13d"/></svg><b>ICT-0088</b><span>Printer, Kisumu</span><i class="store">In storage</i></li>
+</ul></div>
+<div data-pane="move" hidden><h3>Transfer waiting for you</h3>
+<div class="tr"><div class="stop"><b>Nairobi</b><span>Sent today, 8:40</span></div><svg viewBox="0 0 200 60" aria-hidden="true"><path d="M8 40H192" stroke="#0b4a55" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/><g id="van"><path d="M0 10h34v22H0zM36 16h12l8 9v7H36z" fill="#0b4a55"/><circle cx="12" cy="34" r="5" fill="#17181a" stroke="#fff" stroke-width="2"/><circle cx="44" cy="34" r="5" fill="#17181a" stroke="#fff" stroke-width="2"/></g></svg><div class="stop"><b>Mombasa</b><span id="trs">Waiting for acceptance</span></div></div>
+<p><b>ICT-0125</b> Laptop, 14 inch. The register shows <b id="trl">Nairobi</b>.</p>
+<button type="button" class="btn" id="acc">Accept transfer</button></div>
+<div data-pane="dep" hidden><h3>Depreciation</h3>
+<ul class="bars">
+<li><span>Pickup</span><div><i style="width:80%"></i></div><b>KSh 940,800</b></li>
+<li><span>Generator</span><div><i style="width:55%"></i></div><b>KSh 264,000</b></li>
+<li><span>Laptop</span><div><i style="width:60%"></i></div><b>KSh 57,600</b></li>
+<li><span>Projector</span><div><i style="width:25%"></i></div><b>KSh 21,250</b></li>
+</ul><p>The bar shows how much of the cost is left.</p></div>
+<div data-pane="use" hidden><h3>Consumables</h3>
+<ul class="bars">
+<li><span>Printing paper</span><div><i style="width:85%"></i></div><b>17 of 20</b></li>
+<li><span>Toner</span><div><i style="width:50%"></i></div><b>5 of 10</b></li>
+<li class="low"><span>Batteries</span><div><i style="width:15%"></i></div><b>3 of 20, low</b></li>
+<li><span>Safety gloves</span><div><i style="width:70%"></i></div><b>28 of 40</b></li>
+</ul><p>The dashboard warns you when stock falls below your minimum.</p></div>
+</div>
+</div>
+</div>
+<div class="base" aria-hidden="true"></div>
+<div class="stick" aria-hidden="true"><small>Property of</small><b>Your organisation</b><strong>ICT-0125</strong></div>
+</div>
+<p class="cap">The dashboard is a real screenshot. The other screens are simplified and use sample data.</p>
+</div>
+</section>
+
+<section class="life">
+<div class="wrap">
+<h2>One laptop, from the day you buy it to the day you let it go</h2>
+<ol>
+<li class="c1"><svg viewBox="0 0 280 200" role="img" aria-label="A new laptop being photographed for its record"><path d="M70 48h140v92H70z" fill="#0b4a55"/><path d="M80 58h120v72H80z" fill="#cde7ea"/><path d="M48 142h184l-12 16H60z" fill="#8fa9ad"/><path d="M34 46V24h22M246 46V24h-22M34 154v22h22M246 154v22h-22" fill="none" stroke="#17181a" stroke-width="5" class="snap"/><g class="lab"><rect x="104" y="78" width="74" height="32" rx="5" fill="#fff" stroke="#17181a" stroke-width="2.5"/><circle cx="114" cy="94" r="3.5" fill="#ffb13d"/><text x="122" y="100" font-size="15">0125</text></g></svg>
+<h3>Record</h3><p>Photo, serial number, supplier and cost. Then a number and a QR code.</p></li>
+<li class="c1"><svg viewBox="0 0 280 200" role="img" aria-label="A staff card with a return date"><path d="M126 0h28v34h-28z" fill="#0b4a55"/><rect x="62" y="30" width="156" height="152" rx="12" fill="#fff" stroke="#17181a" stroke-width="3"/><rect x="124" y="38" width="32" height="8" rx="4" fill="#17181a"/><circle cx="140" cy="82" r="20" fill="#0b4a55"/><path d="M104 136c0-24 16-32 36-32s36 8 36 32z" fill="#0b4a55"/><path d="M64 142h152v26a12 12 0 0 1-12 12H76a12 12 0 0 1-12-12z" fill="#ffb13d"/><text x="140" y="167" font-size="17" text-anchor="middle">Back by 15 Jan</text></svg>
+<h3>Assign</h3><p>Check it out to a person, department or project, with a return date.</p></li>
+<li class="c2"><svg viewBox="0 0 580 200" role="img" aria-label="A van carries the laptop from Nairobi to Mombasa"><path d="M0 160h580v40H0z" fill="#0b4a55"/><path d="M12 180h556" stroke="#fff" stroke-width="4" stroke-dasharray="22 18"/><path d="M26 44h84v116H26z" fill="#8fa9ad"/><path d="M40 58h16v18H40zM80 58h16v18H80zM40 90h16v18H40zM80 90h16v18H80zM58 126h20v34H58z" fill="#fff"/><path d="M462 76h92v84h-92z" fill="#8fa9ad"/><path d="M452 76l56-34 56 34z" fill="#17181a"/><path d="M476 96h18v20h-18zM522 96h18v20h-18zM498 126h20v34h-20z" fill="#fff"/><text x="68" y="32" font-size="20" text-anchor="middle">Nairobi</text><text x="508" y="30" font-size="20" text-anchor="middle">Mombasa</text><g class="van"><path d="M290 92h96v64h-96z" fill="#ffb13d"/><path d="M390 110h30l22 24v22h-52z" fill="#17181a"/><path d="M398 117h18l13 15h-31z" fill="#cde7ea"/><text x="338" y="131" font-size="19" text-anchor="middle">0125</text><circle cx="314" cy="160" r="13" fill="#17181a" stroke="#fff" stroke-width="4"/><circle cx="414" cy="160" r="13" fill="#17181a" stroke="#fff" stroke-width="4"/></g></svg>
+<h3>Move</h3><p>Send it to another branch. The register changes only when someone there accepts it.</p></li>
+<li class="c1"><svg viewBox="0 0 280 200" role="img" aria-label="A job card with two repairs done and one open"><rect x="42" y="22" width="150" height="160" rx="8" fill="#fff" stroke="#17181a" stroke-width="3"/><path d="M86 12h62v22H86z" fill="#17181a"/><g font-size="17"><path d="M60 62l7 7 12-14M60 100l7 7 12-14" fill="none" stroke="#0b5563" stroke-width="5"/><text x="90" y="70">Battery</text><text x="90" y="108">Screen</text><rect x="58" y="130" width="20" height="20" rx="3" fill="#ffb13d" stroke="#17181a" stroke-width="2.5"/><text x="90" y="147">Hinge</text></g><g class="spin"><path d="M244 58a26 26 0 0 0-34 32l-34 50a13 13 0 0 0 21 15l35-50a26 26 0 0 0 28-32l-18 15-13-9z" fill="#0b4a55"/></g></svg>
+<h3>Maintain</h3><p>Log services, repairs and incidents, and see which jobs are still open.</p></li>
+<li class="c2"><svg id="plan" viewBox="0 0 580 200" role="img" aria-label="Office floor plan during an audit: eleven of twelve items found"><path d="M12 12h380v176H12z" fill="#fff" stroke="#17181a" stroke-width="4"/><path d="M150 12v62M150 118v70M270 12v96M270 150v38M150 118h70" stroke="#17181a" stroke-width="4" fill="none"/><g font-size="15" class="dim"><text x="26" y="36">Finance</text><text x="164" y="36">Stores</text><text x="284" y="36">ICT</text></g><g class="items"><circle cx="40" cy="70" r="10"/><circle cx="82" cy="70" r="10"/><circle cx="40" cy="140" r="10"/><circle cx="96" cy="150" r="10"/><circle cx="180" cy="66" r="10"/><circle cx="230" cy="66" r="10"/><circle cx="184" cy="154" r="10"/><circle cx="236" cy="150" r="10"/><circle cx="304" cy="70" r="10"/><circle cx="356" cy="70" r="10"/><circle cx="310" cy="148" r="10"/></g><g class="miss"><circle cx="360" cy="146" r="15" fill="none" stroke="#17181a" stroke-width="3" stroke-dasharray="5 5"/><circle cx="360" cy="146" r="8" fill="#ffb13d"/></g><text x="486" y="98" font-size="50" text-anchor="middle"><tspan id="cnt">11</tspan> of 12</text><text x="486" y="132" font-size="20" text-anchor="middle">items found</text></svg>
+<h3>Audit</h3><p>Go room by room, record what you find and see what is still missing.</p></li>
+<li class="c1"><div class="val"><p><span id="mo">Month 24</span><b id="worth">KSh 57,600</b></p><div class="cols" id="cols" aria-hidden="true"></div><label for="age">Drag to age the laptop</label><input id="age" type="range" min="0" max="60" step="1" value="24"></div>
+<h3>Depreciate</h3><p>The value falls by the same amount each month, until the end you set. See <a href="depreciation-rates-kenya.html">depreciation rates in Kenya</a>.</p></li>
+<li class="c4"><svg viewBox="0 0 1160 170" class="line" role="img" aria-label="The laptop's history: bought, assigned, moved, repaired, audited and sold"><path d="M70 62H1090" stroke="#0b4a55" stroke-width="6"/><g fill="#0b4a55"><circle cx="70" cy="62" r="15"/><circle cx="274" cy="62" r="15"/><circle cx="478" cy="62" r="15"/><circle cx="682" cy="62" r="15"/><circle cx="886" cy="62" r="15"/></g><circle cx="1090" cy="62" r="22" fill="#ffb13d" stroke="#17181a" stroke-width="4"/><path d="M1080 62l7 8 14-16" fill="none" stroke="#17181a" stroke-width="5"/><g font-size="23" text-anchor="middle"><text x="70" y="114">Bought</text><text x="274" y="114">Assigned</text><text x="478" y="114">Moved</text><text x="682" y="114">Repaired</text><text x="886" y="114">Audited</text><text x="1090" y="122">Sold</text></g></svg>
+<ul class="mini" aria-hidden="true"><li>Bought</li><li>Assigned</li><li>Moved</li><li>Repaired</li><li>Audited</li><li>Sold</li></ul>
+<h3>Dispose</h3><p>Record the sale, donation or write-off. The full history stays, so you can answer questions later.</p></li>
+</ol>
+<p class="also"><strong>Also included in some packages:</strong> reservations, software licences, compliance dates, requisitions and bids, RFID scan sessions, sales and deliveries.</p>
+</div>
+</section>
+
+<section id="prices" class="prices">
+<div class="wrap">
+<div class="ph">
+<div><h2>Prices</h2><p class="intro">Choose by the number of people who sign in and the assets you record.</p></div>
+<div class="per" role="group" aria-label="Show prices">
+<button type="button" data-p="y" aria-pressed="true">Yearly</button>
+<button type="button" data-p="m" aria-pressed="false">Monthly</button>
+</div>
+</div>
+<div class="plans">
+<article><h3>Starter</h3><p class="cost"><b data-y="KSh 30,000" data-m="KSh 3,000">KSh 30,000</b> <span data-y="a year + VAT" data-m="a month + VAT">a year + VAT</span></p><p class="lim">3 users<br>250 assets</p><p>Asset register, QR codes, check-out, transfers, audits, disposals and exports.</p><a href="https://wa.me/254719747910?text=Hello%2C%20I%20am%20interested%20in%20the%20Asset%20Pilot%20Starter%20package.%20Number%20of%20assets%3A%20">Choose Starter</a></article>
+<article><h3>Business</h3><p class="cost"><b data-y="KSh 75,000" data-m="KSh 7,500">KSh 75,000</b> <span data-y="a year + VAT" data-m="a month + VAT">a year + VAT</span></p><p class="lim">10 users<br>1,500 assets</p><p>Everything in Starter, plus depreciation, maintenance, reservations, consumables, licences, compliance and stock takes.</p><a href="https://wa.me/254719747910?text=Hello%2C%20I%20am%20interested%20in%20the%20Asset%20Pilot%20Business%20package.%20Number%20of%20assets%3A%20">Choose Business</a></article>
+<article><h3>Professional</h3><p class="cost"><b data-y="KSh 150,000" data-m="KSh 15,000">KSh 150,000</b> <span data-y="a year + VAT" data-m="a month + VAT">a year + VAT</span></p><p class="lim">25 users<br>5,000 assets</p><p>Everything in Business, plus requisitions, bids, supplier payments, RFID sessions, sales and priority support.</p><a href="https://wa.me/254719747910?text=Hello%2C%20I%20am%20interested%20in%20the%20Asset%20Pilot%20Professional%20package.%20Number%20of%20assets%3A%20">Choose Professional</a></article>
+<article><h3>Enterprise</h3><p class="cost"><b>By quote</b> <span>for your size</span></p><p class="lim">More users<br>More assets</p><p>Everything in Professional, with limits set for you and help moving your old data.</p><a href="https://wa.me/254719747910?text=Hello%2C%20I%20am%20interested%20in%20the%20Asset%20Pilot%20Enterprise%20package.%20Number%20of%20assets%3A%20">Ask for a quote</a></article>
+</div>
+<p class="small">Pay yearly and you get 12 months for the price of 10. Yearly prices with 16% VAT are KSh 34,800, KSh 87,000 and KSh 174,000. Setup, data import and training are quoted separately.</p>
+</div>
+</section>
+
+<section id="template" class="free">
+<div class="wrap">
+<div>
+<h2>Not ready for a system? Take the free asset register template</h2>
+<p>An Excel file with 23 columns, drop-down lists and depreciation already worked out. You can import your list later. New to this? Read <a href="asset-register.html">what to put in an asset register</a>.</p>
+<a class="btn" href="files/asset-register-template.xlsx" download>Download the Excel template</a>
+</div>
+<div class="sheet" aria-hidden="true">
+<table><tr><th>Asset number</th><th>Item</th><th>Location</th></tr><tr><td>ICT-0001</td><td>Laptop</td><td>Head office</td></tr><tr><td>ICT-0002</td><td>Printer</td><td>Branch 1</td></tr><tr><td>FUR-0001</td><td>Office desk</td><td>Head office</td></tr><tr><td>VEH-0001</td><td>Pickup</td><td>Workshop</td></tr></table>
+</div>
+</div>
+</section>
+
+<section id="questions" class="faq">
+<div class="wrap">
+<h2>Questions people ask</h2>
+<div>
+<details><summary>What is an asset management system?</summary><p>It is one place to record the equipment, furniture, vehicles and other items an organisation owns, and to follow what happens to each one. It replaces separate lists kept by finance, ICT and stores.</p></details>
+<details><summary>How is it different from an Excel asset register?</summary><p>Excel stores a list. Asset Pilot also asks the receiving branch to accept a transfer, shows late returns and expired cover, calculates depreciation and keeps a log of user activity.</p></details>
+<details><summary>Can we bring our current list?</summary><p>Yes. We check your spreadsheet and import it when we set up your account. We quote for this, because it depends on the size and state of the list.</p></details>
+<details><summary>Is our data separate from other clients?</summary><p>Yes. Each organisation sees only its own assets, users and reports.</p></details>
+<details><summary>Does it track the live position of an asset?</summary><p>No. It shows the last recorded location. For the live position of a vehicle, you need a GPS tracker.</p></details>
+<details><summary>Who puts the tags on our assets?</summary><p>You can do it, or Novamark can visit and tag them for you. See <a href="https://novamark.ke/asset-tagging-kenya">asset tagging in Kenya</a> and <a href="https://novamark.ke/asset-tags">asset tag prices</a>.</p></details>
+</div>
+</div>
+</section>
+
+<section class="end">
+<div class="wrap">
+<h2>See it with ten of your own assets</h2>
+<p>Send us a short list. We will show you how the system would hold it.</p>
+<p class="acts"><a class="btn" href="https://wa.me/254719747910?text=Hello%2C%20I%20would%20like%20a%20demo%20of%20Asset%20Pilot.%20Number%20of%20assets%3A%20">Book a demo on WhatsApp</a> <a class="btn line" href="tel:+254719747910">Call +254 719 747 910</a></p>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<p><strong>Asset Pilot</strong> is made and supported by <a href="https://novamark.ke/">Novamark Group Limited</a>, Westlands, Nairobi.</p>
+<p><a href="asset-register.html">Asset register guide</a> <a href="depreciation-rates-kenya.html">Depreciation rates in Kenya</a></p>
+<p><a href="tel:+254719747910">+254 719 747 910</a> <a href="mailto:info@novamark.ke">info@novamark.ke</a> <a href="https://app.novamark.ke/login">Client login</a></p>
+</div>
+</footer>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://novamark.ke/#organization","name":"Novamark Group Limited","url":"https://novamark.ke/","telephone":"+254719747910","email":"info@novamark.ke","address":{"@type":"PostalAddress","streetAddress":"Westlands","addressLocality":"Nairobi","addressCountry":"KE"}},
+{"@type":"WebSite","@id":"https://assetpilot.ke/#website","name":"Asset Pilot","url":"https://assetpilot.ke/","inLanguage":"en-KE","publisher":{"@id":"https://novamark.ke/#organization"}},
+{"@type":"SoftwareApplication","@id":"https://assetpilot.ke/#software","name":"Asset Pilot","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","url":"https://assetpilot.ke/","description":"Asset management system for recording, transferring, auditing, maintaining and depreciating assets.","publisher":{"@id":"https://novamark.ke/#organization"},
+"offers":{"@type":"AggregateOffer","priceCurrency":"KES","lowPrice":"34800","highPrice":"174000","offerCount":"3"}}
+]}
+</script>
+<script src="js/site.js" defer></script>
+</body>
+</html>
