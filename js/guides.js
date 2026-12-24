@@ -92,9 +92,9 @@
       let title;
       let steps;
       if (what === "land") {
-        title = pub ? "Get treasury approval first" : "Sell through an advocate";
+        title = pub ? "Get the approvals first" : "Sell through an advocate";
         steps = pub
-          ? ["Prepare the reasons for the sale and get a valuation.", "Get approval from the National Treasury or your county treasury.", "Take it through the disposal committee and sell by an allowed method.", "Send a disposal report to the same treasury afterwards."]
+          ? ["Prepare the reasons for the sale and get a valuation.", "Get approval from the National Treasury or your county treasury, and from the National Lands Commission.", "Take it through the disposal committee and sell by an allowed method.", "Send a disposal report to the same treasury afterwards."]
           : ["Get a valuation from a registered valuer.", "Get approval from the owners or the board, in writing.", "Let an advocate handle the sale agreement and the transfer of title.", "Record the sale and the gain or loss in your books."];
       } else if (state === "dead") {
         title = what === "elec" ? "Use a licensed e-waste handler" : "Scrap it and keep the proof";
