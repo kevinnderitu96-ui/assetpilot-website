@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://assetpilot.ke/">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=2">
+<link rel="stylesheet" href="css/site.css?v=3">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Asset Pilot">
 <meta property="og:title" content="Asset Management System for Kenya | Asset Pilot">
@@ -192,7 +192,20 @@ Asset Pilot</a>
 <h3>Dispose</h3><p>Record the sale, donation or write-off. The full history stays, so you can answer questions later. See the <a href="asset-disposal.html">asset disposal guide</a>.</p></li>
 </ol>
 <p class="also"><strong>Also included in some packages:</strong> reservations, software licences, compliance dates, requisitions and bids, RFID scan sessions, sales and deliveries.</p>
-<p><strong>For hospitals:</strong> see <a href="hospital-asset-management.html">how to register and service medical equipment</a>.</p>
+</div>
+</section>
+
+<section class="work" id="work">
+<div class="wrap">
+<h2>Asset management for your kind of work</h2>
+<p class="intro">The items change. The questions are the same.</p>
+<ul>
+<li><p class="tg" aria-hidden="true"><small>Infusion pump</small><b>MED-0031</b></p><h3>Hospitals and clinics</h3><p class="pb">A pump goes to the next ward and nobody writes it down.</p><p>Check it out with a return date, and anyone can see who has it. See <a href="hospital-asset-management.html">asset management for hospitals</a>.</p></li>
+<li><p class="tg" aria-hidden="true"><small>Projector</small><b>AV-0112</b></p><h3>Schools and universities</h3><p class="pb">Projectors and laptops change rooms all term.</p><p>Assign each one to a teacher or department, then count room by room before you close.</p></li>
+<li><p class="tg" aria-hidden="true"><small>Field tablet</small><b>PRJ-0058</b></p><h3>NGOs and projects</h3><p class="pb">A donor asks where the things they paid for are now.</p><p>Assign items to a project and export the list with their locations.</p></li>
+<li><p class="tg" aria-hidden="true"><small>Office copier</small><b>GOV-0204</b></p><h3>Counties and public bodies</h3><p class="pb">An auditor asks how an item left the list.</p><p>The disposal and the full history stay on the record. See the <a href="asset-disposal.html">disposal rules for public bodies</a>.</p></li>
+<li><p class="tg" aria-hidden="true"><small>Laptop</small><b>ICT-0125</b></p><h3>Companies with branches</h3><p class="pb">A laptop leaves head office and never reaches the branch register.</p><p>The receiving branch has to accept the transfer before the register changes.</p></li>
+</ul>
 </div>
 </section>
 
@@ -205,6 +218,15 @@ Asset Pilot</a>
 <button type="button" data-p="m" aria-pressed="false">Monthly</button>
 </div>
 </div>
+<form class="find" id="find" hidden>
+<h3>Which package do you need?</h3>
+<div class="ff">
+<p><label for="fu">People who will sign in</label><input id="fu" inputmode="numeric" autocomplete="off" maxlength="6" value="3"></p>
+<p><label for="fa">Assets to record</label><input id="fa" inputmode="numeric" autocomplete="off" maxlength="9" value="200"></p>
+<p><label for="fn">What must it do?</label><select id="fn"><option value="0">Track, move and audit items</option><option value="1">Also depreciation or maintenance</option><option value="2">Also requisitions, bids or RFID</option></select></p>
+</div>
+<div class="fr"><div aria-live="polite"><p class="fw" id="fw"></p><p id="fy"></p></div><a class="btn" id="fg" href="https://wa.me/254719747910">Ask for this on WhatsApp</a></div>
+</form>
 <div class="plans">
 <article><h3>Starter</h3><p class="cost"><b data-y="KSh 30,000" data-m="KSh 3,000">KSh 30,000</b> <span data-y="a year + VAT" data-m="a month + VAT">a year + VAT</span></p><p class="lim">3 users<br>250 assets</p><p>Asset register, QR codes, check-out, transfers, audits, disposals and exports.</p><a href="https://wa.me/254719747910?text=Hello%2C%20I%20am%20interested%20in%20the%20Asset%20Pilot%20Starter%20package.%20Number%20of%20assets%3A%20">Choose Starter</a></article>
 <article><h3>Business</h3><p class="cost"><b data-y="KSh 75,000" data-m="KSh 7,500">KSh 75,000</b> <span data-y="a year + VAT" data-m="a month + VAT">a year + VAT</span></p><p class="lim">10 users<br>1,500 assets</p><p>Everything in Starter, plus depreciation, maintenance, reservations, consumables, licences, compliance and stock takes.</p><a href="https://wa.me/254719747910?text=Hello%2C%20I%20am%20interested%20in%20the%20Asset%20Pilot%20Business%20package.%20Number%20of%20assets%3A%20">Choose Business</a></article>
@@ -268,7 +290,7 @@ Asset Pilot</a>
 "offers":{"@type":"AggregateOffer","priceCurrency":"KES","lowPrice":"34800","highPrice":"174000","offerCount":"3"}}
 ]}
 </script>
-<script src="js/site.js?v=2" defer></script>
+<script src="js/site.js?v=3" defer></script>
 <!-- Asset Pilot website: updates arrive from GitHub -->
 </body>
 </html>

@@ -139,6 +139,50 @@
   periods.forEach((b) => b.addEventListener("click", () => {
     periods.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
     document.querySelectorAll(".cost [data-y]").forEach((c) => { c.textContent = c.dataset[b.dataset.p]; });
+    fit();
   }));
+
+  /* 4. Package finder: the smallest package that covers users, assets and features. Prices before VAT. */
+  const packs = [
+    { n: "Starter", u: 3, a: 250, y: 30000, m: 3000 },
+    { n: "Business", u: 10, a: 1500, y: 75000, m: 7500 },
+    { n: "Professional", u: 25, a: 5000, y: 150000, m: 15000 }
+  ];
+  const cards = [...document.querySelectorAll(".plans article")];
+  const num = (id) => Number($(id).value.replace(/[^0-9]/g, ""));
+  const say = (n) => n.toLocaleString("en-KE");
+  const count = (n, one) => `${say(n)} ${one}${n === 1 ? "" : "s"}`;
+  function fit() {
+    const u = num("fu"), a = num("fa"), need = Number($("fn").value);
+    const month = document.querySelector(".per [data-p=m]").getAttribute("aria-pressed") === "true";
+    const ok = u > 0 && a > 0;
+    let i = packs.findIndex((p, k) => k >= need && u <= p.u && a <= p.a);
+    if (i < 0) i = 3;
+    cards.forEach((c, k) => c.classList.toggle("fit", ok && k === i));
+    $("fg").hidden = !ok;
+    if (!ok) {
+      $("fw").textContent = "Enter your users and assets.";
+      $("fy").textContent = "A rough number is fine.";
+      return;
+    }
+    const p = packs[i];
+    if (p) {
+      const cost = Math.round((month ? p.m : p.y) * 1.16);
+      const left = [];
+      if (p.u > u) left.push(count(p.u - u, "more user"));
+      if (p.a > a) left.push(count(p.a - a, "more asset"));
+      $("fw").textContent = `${p.n}: KSh ${say(cost)} a ${month ? "month" : "year"}, VAT included`;
+      $("fy").textContent = left.length ? `It leaves room for ${left.join(" and ")}.` : "This is exactly its limit. Ask us if you expect to grow.";
+    } else {
+      $("fw").textContent = "Enterprise: we will quote for your size";
+      $("fy").textContent = "You need more than Professional covers, which is 25 users and 5,000 assets.";
+    }
+    const text = `Hello, I am interested in the Asset Pilot ${p ? p.n : "Enterprise"} package${p ? ", paid " + (month ? "monthly" : "yearly") : ""}. Users: ${say(u)}. Assets: ${say(a)}. Need: ${$("fn").selectedOptions[0].text}.`;
+    $("fg").href = `https://wa.me/254719747910?text=${encodeURIComponent(text)}`;
+  }
+  $("find").hidden = false;
+  $("find").addEventListener("input", fit);
+  $("find").addEventListener("submit", (e) => e.preventDefault());
+  fit();
 
 }
