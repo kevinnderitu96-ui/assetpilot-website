@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://assetpilot.ke/">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=3">
+<link rel="stylesheet" href="css/site.css?v=4">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Asset Pilot">
 <meta property="og:title" content="Asset Management System for Kenya | Asset Pilot">
@@ -26,13 +26,14 @@
 <a class="logo" href="./" aria-label="Asset Pilot home">
 <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 18 37 4 25 37 18 23Z" fill="currentColor"/><circle cx="29.5" cy="11.5" r="2.7" fill="#0b4a55"/></svg>
 Asset Pilot</a>
-<nav aria-label="Main">
+<nav aria-label="Main" id="nav">
 <a href="#look">Look inside</a>
 <a href="#prices">Prices</a>
 <a href="asset-register.html">Asset register</a>
 <a href="depreciation-rates-kenya.html">Depreciation</a>
 <a href="asset-disposal.html">Disposal</a>
 </nav>
+<button type="button" class="mb" id="mb" aria-expanded="false" aria-controls="nav" hidden>Menu</button>
 <a class="login" href="https://app.novamark.ke/admin/login">Log in</a>
 </div>
 </header>
@@ -292,5 +293,6 @@ Asset Pilot</a>
 </script>
 <script src="js/site.js?v=3" defer></script>
 <!-- Asset Pilot website: updates arrive from GitHub -->
+<script src="js/menu.js?v=1" defer></script>
 </body>
 </html>
