@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://assetpilot.ke/hospital-asset-management.html">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=3">
+<link rel="stylesheet" href="css/site.css?v=4">
 <link rel="stylesheet" href="css/guides.css?v=2">
 <link rel="stylesheet" href="css/hospital.css?v=1">
 <meta property="og:type" content="website">
@@ -27,13 +27,16 @@
 <a class="logo" href="./" aria-label="Asset Pilot home">
 <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 18 37 4 25 37 18 23Z" fill="currentColor"/><circle cx="29.5" cy="11.5" r="2.7" fill="#0b4a55"/></svg>
 Asset Pilot</a>
-<nav aria-label="Main">
+<nav aria-label="Main" id="nav">
 <a href="./#look">Look inside</a>
 <a href="./#prices">Prices</a>
 <a href="asset-register.html">Asset register</a>
 <a href="depreciation-rates-kenya.html">Depreciation</a>
 <a href="asset-disposal.html">Disposal</a>
+<a class="ph-only" href="hospital-asset-management.html" aria-current="page">For hospitals</a>
+<a class="ph-only" href="school-asset-management.html">For schools</a>
 </nav>
+<button type="button" class="mb" id="mb" aria-expanded="false" aria-controls="nav" hidden>Menu</button>
 <a class="login" href="https://app.novamark.ke/admin/login">Log in</a>
 </div>
 </header>
@@ -120,7 +123,7 @@ Asset Pilot</a>
 <footer>
 <div class="wrap">
 <p><strong>Asset Pilot</strong> is made and supported by <a href="https://novamark.ke/">Novamark Group Limited</a>, Westlands, Nairobi.</p>
-<p><a href="hospital-asset-management.html">Hospital asset management</a> <a href="asset-register.html">Asset register guide</a> <a href="depreciation-rates-kenya.html">Depreciation rates in Kenya</a> <a href="asset-disposal.html">Asset disposal guide</a></p>
+<p><a href="hospital-asset-management.html">Hospital asset management</a> <a href="school-asset-management.html">School asset management</a> <a href="asset-register.html">Asset register guide</a> <a href="depreciation-rates-kenya.html">Depreciation rates in Kenya</a> <a href="asset-disposal.html">Asset disposal guide</a></p>
 <p><a href="tel:+254719747910">+254 719 747 910</a> <a href="mailto:info@novamark.ke">info@novamark.ke</a> <a href="https://app.novamark.ke/admin/login">Client login</a></p>
 </div>
 </footer>
@@ -129,5 +132,6 @@ Asset Pilot</a>
 {"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Hospital Asset Management System for Kenya | Asset Pilot", "description": "Track and service hospital equipment in Kenya. Free service planner on the WHO points system, equipment list by department and an Excel register to download.", "url": "https://assetpilot.ke/hospital-asset-management.html", "inLanguage": "en-KE", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "image": "https://assetpilot.ke/img/share.png", "publisher": {"@type": "Organization", "@id": "https://novamark.ke/#organization", "name": "Novamark Group Limited", "url": "https://novamark.ke/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Asset Pilot", "item": "https://assetpilot.ke/"}, {"@type": "ListItem", "position": 2, "name": "Hospital asset management", "item": "https://assetpilot.ke/hospital-asset-management.html"}]}]}
 </script>
 <script src="js/hospital.js?v=1" defer></script>
+<script src="js/menu.js?v=1" defer></script>
 </body>
 </html>

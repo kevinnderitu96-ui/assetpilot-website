@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://assetpilot.ke/">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=3">
+<link rel="stylesheet" href="css/site.css?v=4">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Asset Pilot">
 <meta property="og:title" content="Asset Management System for Kenya | Asset Pilot">
@@ -26,13 +26,16 @@
 <a class="logo" href="./" aria-label="Asset Pilot home">
 <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 18 37 4 25 37 18 23Z" fill="currentColor"/><circle cx="29.5" cy="11.5" r="2.7" fill="#0b4a55"/></svg>
 Asset Pilot</a>
-<nav aria-label="Main">
+<nav aria-label="Main" id="nav">
 <a href="#look">Look inside</a>
 <a href="#prices">Prices</a>
 <a href="asset-register.html">Asset register</a>
 <a href="depreciation-rates-kenya.html">Depreciation</a>
 <a href="asset-disposal.html">Disposal</a>
+<a class="ph-only" href="hospital-asset-management.html">For hospitals</a>
+<a class="ph-only" href="school-asset-management.html">For schools</a>
 </nav>
+<button type="button" class="mb" id="mb" aria-expanded="false" aria-controls="nav" hidden>Menu</button>
 <a class="login" href="https://app.novamark.ke/admin/login">Log in</a>
 </div>
 </header>
@@ -201,7 +204,7 @@ Asset Pilot</a>
 <p class="intro">The items change. The questions are the same.</p>
 <ul>
 <li><p class="tg" aria-hidden="true"><small>Infusion pump</small><b>MED-0031</b></p><h3>Hospitals and clinics</h3><p class="pb">A pump goes to the next ward and nobody writes it down.</p><p>Check it out with a return date, and anyone can see who has it. See <a href="hospital-asset-management.html">asset management for hospitals</a>.</p></li>
-<li><p class="tg" aria-hidden="true"><small>Projector</small><b>AV-0112</b></p><h3>Schools and universities</h3><p class="pb">Projectors and laptops change rooms all term.</p><p>Assign each one to a teacher or department, then count room by room before you close.</p></li>
+<li><p class="tg" aria-hidden="true"><small>Projector</small><b>AV-0112</b></p><h3>Schools and universities</h3><p class="pb">Projectors and laptops change rooms all term.</p><p>Assign each one to a teacher or department, then count room by room before you close. See <a href="school-asset-management.html">asset management for schools</a>. See <a href="school-asset-management.html">asset management for schools</a>. See <a href="school-asset-management.html">asset management for schools</a>.</p></li>
 <li><p class="tg" aria-hidden="true"><small>Field tablet</small><b>PRJ-0058</b></p><h3>NGOs and projects</h3><p class="pb">A donor asks where the things they paid for are now.</p><p>Assign each item to a project, and the register shows where it is.</p></li>
 <li><p class="tg" aria-hidden="true"><small>Office copier</small><b>GOV-0204</b></p><h3>Counties and public bodies</h3><p class="pb">An auditor asks how an item left the list.</p><p>The disposal and the full history stay on the record. See the <a href="asset-disposal.html">disposal rules for public bodies</a>.</p></li>
 <li><p class="tg" aria-hidden="true"><small>Laptop</small><b>ICT-0125</b></p><h3>Companies with branches</h3><p class="pb">A laptop leaves head office and never reaches the branch register.</p><p>The receiving branch has to accept the transfer before the register changes.</p></li>
@@ -277,7 +280,7 @@ Asset Pilot</a>
 <footer>
 <div class="wrap">
 <p><strong>Asset Pilot</strong> is made and supported by <a href="https://novamark.ke/">Novamark Group Limited</a>, Westlands, Nairobi.</p>
-<p><a href="hospital-asset-management.html">Hospital asset management</a> <a href="asset-register.html">Asset register guide</a> <a href="depreciation-rates-kenya.html">Depreciation rates in Kenya</a> <a href="asset-disposal.html">Asset disposal guide</a></p>
+<p><a href="hospital-asset-management.html">Hospital asset management</a> <a href="school-asset-management.html">School asset management</a> <a href="asset-register.html">Asset register guide</a> <a href="depreciation-rates-kenya.html">Depreciation rates in Kenya</a> <a href="asset-disposal.html">Asset disposal guide</a></p>
 <p><a href="tel:+254719747910">+254 719 747 910</a> <a href="mailto:info@novamark.ke">info@novamark.ke</a> <a href="https://app.novamark.ke/admin/login">Client login</a></p>
 </div>
 </footer>
@@ -292,5 +295,6 @@ Asset Pilot</a>
 </script>
 <script src="js/site.js?v=3" defer></script>
 <!-- Asset Pilot website: updates arrive from GitHub -->
+<script src="js/menu.js?v=1" defer></script>
 </body>
 </html>
